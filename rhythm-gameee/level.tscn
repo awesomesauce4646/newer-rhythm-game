@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dc5fquv4h23hi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mycd"]
+albedo_color = Color(0.24705882, 0, 0.94509804, 1)
+
+[sub_resource type="Environment" id="Environment_7dm0k"]
+
+[node name="Node3D" type="Node3D" unique_id=272473358]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2027037176]
+transform = Transform3D(13.5592, 0, 0, 0, 0.01935625, 0, 0, 0, 12.89788, 0.22455597, 0.29957294, -7.9824524)
+size = Vector3(1, 1, 2.237793)
+material = SubResource("StandardMaterial3D_7mycd")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1180660087]
+transform = Transform3D(1, 0, 0, 0, 0.87804717, 0.47857428, 0, -0.47857428, 0.87804717, 0, 4.5449305, 6.7225466)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2122696545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.476788, 0)
+light_color = Color(0.72357595, 0.72357595, 0.72357595, 1)
+light_indirect_energy = 1.15
+light_angular_distance = 90.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=747370516]
+environment = SubResource("Environment_7dm0k")
+
+[node name="Lane1" type="CSGBox3D" parent="." unique_id=1658835554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 10.727014, -3.337061, 0.37823105, -6.4686823)
+size = Vector3(1.4814453, 0.2097168, 2.2060547)
+
+[node name="Lane2" type="CSGBox3D" parent="." unique_id=1318596372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 10.727014, -1.20508, 0.37823105, -6.4686823)
+size = Vector3(1.4814453, 0.2097168, 2.2060547)
+
+[node name="Lane3" type="CSGBox3D" parent="." unique_id=1265723187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 10.727014, 0.9453869, 0.37823105, -6.4686823)
+size = Vector3(1.4814453, 0.2097168, 2.2060547)
+
+[node name="Lane4" type="CSGBox3D" parent="." unique_id=654380091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 10.727014, 3.212047, 0.37823105, -6.4686823)
+size = Vector3(1.4814453, 0.2097168, 2.2060547)
