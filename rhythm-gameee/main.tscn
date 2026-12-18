@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://c15e6n3dy2o6e"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mycd"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(7.508397e-06, 0.9899847, 0.72235787, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
+albedo_color = Color(0.62699884, 0.0038770284, 0.9646731, 1)
+
+[sub_resource type="Environment" id="Environment_7dm0k"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
+albedo_color = Color(0.3209377, 0.61533064, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+albedo_color = Color(1.249873, 0.12708558, 0.8884451, 1)
+
+[node name="Node3D" type="Node3D" unique_id=272473358]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2027037176]
+transform = Transform3D(13.5592, 0, 0, 0, 0.01935625, 0, 0, 0, 13.8160715, 0.22455597, 0.29957294, 0)
+material = SubResource("StandardMaterial3D_7mycd")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1180660087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7634547, 5.8945456)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1787130884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 13.655905, -6.514269, 3.5830412, 0)
+size = Vector3(0.056640625, 6.5355835, 1)
+material = SubResource("StandardMaterial3D_0xm2m")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1658530837]
+transform = Transform3D(-4.371139e-08, 0, 13.655906, 0, 1, 0, -1, 0, -5.969186e-07, 0.1887869, 3.5830412, -6.732375)
+size = Vector3(0.056640625, 6.5355835, 1.0129395)
+material = SubResource("StandardMaterial3D_ig7tw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2122696545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.476788, 0)
+light_color = Color(0.72357595, 0.72357595, 0.72357595, 1)
+light_indirect_energy = 1.15
+light_angular_distance = 90.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=747370516]
+environment = SubResource("Environment_7dm0k")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=84659962]
+transform = Transform3D(13.5592, 0, 0, 0, 0.01935625, 0, 0, 0, 13.8160715, 0.22455597, 6.775196, 0)
+material = SubResource("StandardMaterial3D_1bvp3")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=205885983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 13.655905, 6.9741917, 3.5830412, 0)
+size = Vector3(0.056640625, 6.5355835, 1)
+material = SubResource("StandardMaterial3D_h2yge")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1630946927]
+offset_left = 311.0
+offset_top = 221.0
+offset_right = 834.0
+offset_bottom = 294.0
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/normal_font_size = 48
+text = "MEOW MEOW PLAY!"
+horizontal_alignment = 1
+vertical_alignment = 1
