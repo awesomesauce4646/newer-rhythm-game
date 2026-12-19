@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://bgyax4hed3w5e"]
 
-[ext_resource type="Script" uid="uid://cll58qy7estoi" path="res://note_picker.gd" id="1_dilv8"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kptrr"]
-albedo_color = Color(1, 0.28235295, 1, 1)
+[ext_resource type="Script" uid="uid://cll58qy7estoi" path="res://scripts/note_picker.gd" id="1_dilv8"]
+[ext_resource type="Material" uid="uid://quhjs57sb5ke" path="res://pink.tres" id="2_334xg"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7304a"]
 
@@ -13,5 +11,5 @@ script = ExtResource("1_dilv8")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1955958299]
 transform = Transform3D(1, 0, 0, 0, 0.20118305, 0, 0, 0, 1, 0, 0, 0)
-material_override = SubResource("StandardMaterial3D_kptrr")
+material_override = ExtResource("2_334xg")
 mesh = SubResource("BoxMesh_7304a")
