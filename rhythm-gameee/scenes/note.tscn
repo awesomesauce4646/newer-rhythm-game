@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dcnqjqy7rb6em"]
+
+[ext_resource type="Script" uid="uid://g76u1hcmeks0" path="res://scripts/note.gd" id="1_doocs"]
+[ext_resource type="Material" uid="uid://b47djpgx56guo" path="res://green.tres" id="2_wn01w"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7304a"]
+
+[node name="Note" type="Node3D" unique_id=811565702]
+script = ExtResource("1_doocs")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1634083634]
+transform = Transform3D(1.0701815, 0, 0, 0, 0.35566276, 0, 0, 0, 1.0343392, 0, 0, 0)
+mesh = SubResource("BoxMesh_7304a")
+surface_material_override/0 = ExtResource("2_wn01w")

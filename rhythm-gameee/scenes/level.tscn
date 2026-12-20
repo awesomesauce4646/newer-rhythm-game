@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dc5fquv4h23hi"]
 
 [ext_resource type="PackedScene" uid="uid://bgyax4hed3w5e" path="res://scenes/note_picker.tscn" id="1_2q6dc"]
+[ext_resource type="PackedScene" uid="uid://cxao5cl25st1g" path="res://scenes/bar.tscn" id="2_w7c3h"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mycd"]
 albedo_color = Color(0.24705882, 0, 0.94509804, 1)
@@ -14,12 +15,16 @@ transform = Transform3D(13.5592, 0, 0, 0, 0.01935625, 0, 0, 0, 12.89788, 0.22455
 size = Vector3(1, 1, 2.237793)
 material = SubResource("StandardMaterial3D_7mycd")
 
+[node name="DebugCam" type="Camera3D" parent="." unique_id=1173194072]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.225, 13.907, 0)
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1180660087]
-transform = Transform3D(1, 0, 0, 0, 0.87804717, 0.47857428, 0, -0.47857428, 0.87804717, 0.4293326, 4.5449305, 8.24298)
+transform = Transform3D(1, 0, 0, 0, 0.6919152, 0.72197884, 0, -0.72197884, 0.6919152, 0.4293326, 9.072343, 6.0999794)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2122696545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.476788, 0)
 light_color = Color(0.72357595, 0.72357595, 0.72357595, 1)
+light_energy = 1.2
 light_indirect_energy = 1.15
 light_angular_distance = 90.0
 
@@ -40,3 +45,6 @@ line = 3
 [node name="NotePicker4" parent="." unique_id=1406238174 instance=ExtResource("1_2q6dc")]
 transform = Transform3D(1.9725853, 0, 0, 0, 1, 0, 0, 0, 2.1024227, 4.898466, 0.3261037, 3.580145)
 line = 4
+
+[node name="Bar" parent="." unique_id=1240821722 instance=ExtResource("2_w7c3h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17492247, 0.32419443, 6.1905127)
