@@ -27,11 +27,11 @@ func apply_position() -> void:
 	var x := 0.0
 	match line:
 		1:
-			x = -4.289
+			x = -4.439
 		2:
-			x = -1.299
+			x = -1.449
 		3: 
-			x = 1.758
+			x = 1.608
 		4: 
-			x = 4.898
+			x = 4.748
 	position = Vector3(x, 0.0, -notePos)
