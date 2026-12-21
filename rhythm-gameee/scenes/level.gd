@@ -5,7 +5,7 @@ var bars = []
 var bar_length_in_m = 12
 var curr_location = Vector3(0.225,0.3, -bar_length_in_m)
 var bar_count = 4
-var speed = Vector3(0,0,10)
+var speed = Vector3(0,0,15)
 
 @onready var bars_node = $BarsNode
 

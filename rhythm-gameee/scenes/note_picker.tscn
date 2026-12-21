@@ -5,7 +5,7 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_7304a"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_334xg"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_0v5ce"]
 
 [node name="NotePicker" type="Node3D" unique_id=1224749466]
 transform = Transform3D(1.9725853, 0, 0, 0, 1, 0, 0, 0, 2.1024227, 0, 0, 0)
@@ -18,5 +18,5 @@ mesh = SubResource("BoxMesh_7304a")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1459929811 groups=["picker"]]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=958274786 groups=["picker"]]
-shape = SubResource("BoxShape3D_334xg")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=958274786]
+shape = SubResource("BoxShape3D_0v5ce")

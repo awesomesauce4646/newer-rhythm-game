@@ -9,6 +9,8 @@ var red_mat = preload("res://red.tres")
 @export_range(1, 4) var line: int = 1
 
 var is_pressed: bool = false
+var is_collecting = false
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -33,34 +35,40 @@ func _input(event: InputEvent) -> void:
 		1:
 			if event.is_action_pressed("left"):
 				is_pressed = true
+				is_collecting = true
 				$MeshInstance3D.material_override = red_mat
 			elif event.is_action_released("left"):
 				is_pressed = false
 				$MeshInstance3D.material_override = blue_mat
-
+				is_collecting = false
 		2:
 			if event.is_action_pressed("down"):
 				is_pressed = true
 				$MeshInstance3D.material_override = red_mat
+				is_collecting = true
 			elif event.is_action_released("down"):
 				is_pressed = false
 				$MeshInstance3D.material_override = green_mat
-				
+				is_collecting = false
 		3:
 			if event.is_action_pressed("up"):
 				is_pressed = true
 				$MeshInstance3D.material_override = red_mat
+				is_collecting = true
 			elif event.is_action_released("up"):
 				is_pressed = false
 				$MeshInstance3D.material_override = yellow_mat
-				
+				is_collecting = false
 		4:
 			if event.is_action_pressed("right"):
 				is_pressed = true
 				$MeshInstance3D.material_override = red_mat
+				is_collecting = true
 			elif event.is_action_released("right"):
 				is_pressed = false
 				$MeshInstance3D.material_override = pink_mat
+				is_collecting = false
+
 
 func _process(delta):
 	if is_pressed:
