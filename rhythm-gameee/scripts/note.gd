@@ -7,6 +7,8 @@ var pink_mat = preload("res://pink.tres")
 
 @export_range(1, 4) var line: int = 1
 var notePos = 0
+var is_colliding = false
+var picker
 
 func _ready():
 	set_material()
@@ -35,3 +37,14 @@ func apply_position() -> void:
 		4: 
 			x = 4.748
 	position = Vector3(x, 0.0, -notePos)
+
+
+func _on_area_3d_area_entered(area: Area3D) -> void:
+	if area.is_in_group("picker"):
+		is_colliding = true
+		picker = area.get_parent()
+
+
+func _on_area_3d_area_exited(area: Area3D) -> void:
+	if area.is_in_group("picker"):
+		is_colliding = false
