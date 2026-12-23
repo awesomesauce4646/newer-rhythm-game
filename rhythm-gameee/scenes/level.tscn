@@ -1,50 +1,18 @@
 [gd_scene format=3 uid="uid://dc5fquv4h23hi"]
 
-[ext_resource type="PackedScene" uid="uid://bgyax4hed3w5e" path="res://scenes/note_picker.tscn" id="1_2q6dc"]
-[ext_resource type="Script" uid="uid://bvd3gyg8hu6ur" path="res://scenes/level.gd" id="1_w7c3h"]
+[ext_resource type="PackedScene" uid="uid://dyspqcum3plhu" path="res://scenes/road.tscn" id="1_2q6dc"]
+[ext_resource type="Script" uid="uid://b4rqay5x4lwdx" path="res://scenes/level.gd" id="1_w7c3h"]
+[ext_resource type="PackedScene" uid="uid://ckfytb88hcp4i" path="res://scenes/music.tscn" id="3_w8frs"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mycd"]
-albedo_color = Color(0.24705882, 0, 0.94509804, 1)
-
-[sub_resource type="Environment" id="Environment_7dm0k"]
-
-[node name="Level" type="Node3D" unique_id=272473358]
+[node name="Level" type="Node3D" unique_id=1527146745]
 script = ExtResource("1_w7c3h")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2027037176]
-transform = Transform3D(13.5592, 0, 0, 0, 0.01935625, 0, 0, 0, 12.89788, 0.22455597, 0.29957294, -7.9824524)
-size = Vector3(1, 1, 2.237793)
-material = SubResource("StandardMaterial3D_7mycd")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1180660087]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1083033525]
 transform = Transform3D(1, 0, 0, 0, 0.6919152, 0.72197884, 0, -0.72197884, 0.6919152, 0.4293326, 9.072343, 6.0999794)
 
-[node name="DebugCam" type="Camera3D" parent="." unique_id=1173194072]
+[node name="DebugCam" type="Camera3D" parent="." unique_id=538753822]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.225, 13.907, 0)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2122696545]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.476788, 0)
-light_color = Color(0.72357595, 0.72357595, 0.72357595, 1)
-light_energy = 1.2
-light_indirect_energy = 1.15
-light_angular_distance = 90.0
+[node name="Road" parent="." unique_id=272473358 instance=ExtResource("1_2q6dc")]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=747370516]
-environment = SubResource("Environment_7dm0k")
-
-[node name="NotePicker1" parent="." unique_id=1224749466 instance=ExtResource("1_2q6dc")]
-transform = Transform3D(1.972, 0, 0, 0, 1, 0, 0, 0, 2.101, -4.288953, 0.3261037, 3.580145)
-
-[node name="NotePicker2" parent="." unique_id=1288488205 instance=ExtResource("1_2q6dc")]
-transform = Transform3D(1.9725853, 0, 0, 0, 1, 0, 0, 0, 2.1024227, -1.2986002, 0.3261037, 3.580145)
-line = 2
-
-[node name="NotePicker3" parent="." unique_id=218741189 instance=ExtResource("1_2q6dc")]
-transform = Transform3D(1.9725853, 0, 0, 0, 1, 0, 0, 0, 2.1024227, 1.7583449, 0.3261037, 3.580145)
-line = 3
-
-[node name="NotePicker4" parent="." unique_id=1406238174 instance=ExtResource("1_2q6dc")]
-transform = Transform3D(1.9725853, 0, 0, 0, 1, 0, 0, 0, 2.1024227, 4.898466, 0.3261037, 3.580145)
-line = 4
-
-[node name="BarsNode" type="Node3D" parent="." unique_id=721561433]
+[node name="Music" parent="." unique_id=1891279491 instance=ExtResource("3_w8frs")]

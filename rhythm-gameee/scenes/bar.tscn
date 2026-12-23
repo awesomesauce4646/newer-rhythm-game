@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cxao5cl25st1g"]
 
 [ext_resource type="Script" uid="uid://dhgh45c2t4m3e" path="res://scripts/bar.gd" id="1_bwlfd"]
-[ext_resource type="Material" uid="uid://w700k4di5hg4" path="res://red.tres" id="2_x848m"]
+[ext_resource type="Material" uid="uid://w700k4di5hg4" path="res://colors/red.tres" id="2_x848m"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7304a"]
 material = ExtResource("2_x848m")

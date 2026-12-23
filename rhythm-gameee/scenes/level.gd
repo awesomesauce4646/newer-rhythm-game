@@ -1,34 +1,29 @@
 extends Node3D
 
-var bar_scn = preload("res://scenes/bar.tscn")
-var bars = []
-var bar_length_in_m = 12
-var curr_location = Vector3(0.225,0.3, -bar_length_in_m)
-var bar_count = 4
-var speed = Vector3(0,0,15)
+@onready var music_node = $Music
+@onready var road_note = $Road
 
-@onready var bars_node = $BarsNode
+var audio
+var audio_file1 = "res://songs/akromatic.ogg"
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	for l in range(4):
-		add_bar()
+var tempo
+var bar_length_in_m
+var quarter_time_in_sec
+var speed
+var note_scale
+var start_pos_in_sec
 
-func _process(delta):
-	bars_node.translate(speed*delta)
+func _ready():
+	audio = load(audio_file1)
+	calc_params()
 	
-	for bar in bars:
-		if bar.position.z - 5 + bars_node.position.z >= bar_length_in_m:
-			remove_bar(bar)
-			add_bar()
-
-func add_bar():
-	var bar := bar_scn.instantiate() as Node3D
-	bar.position = curr_location
-	bars.append(bar)
-	bars_node.add_child(bar)
-	curr_location.z -= bar_length_in_m
+	music_node.setup(self)
+	road_note.setup(self)
 	
-func remove_bar(bar):
-	bar.queue_free()
-	bars.erase(bar)
+func calc_params():
+	tempo = 135
+	bar_length_in_m = 12
+	quarter_time_in_sec = 60/float(tempo)
+	speed = bar_length_in_m/float(4*quarter_time_in_sec)
+	note_scale = bar_length_in_m/float(4*400)
+	start_pos_in_sec = 0

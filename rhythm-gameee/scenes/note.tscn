@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dcnqjqy7rb6em"]
 
 [ext_resource type="Script" uid="uid://g76u1hcmeks0" path="res://scripts/note.gd" id="1_doocs"]
-[ext_resource type="Material" uid="uid://b47djpgx56guo" path="res://green.tres" id="2_wn01w"]
+[ext_resource type="Material" uid="uid://b47djpgx56guo" path="res://colors/green.tres" id="2_wn01w"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7304a"]
 

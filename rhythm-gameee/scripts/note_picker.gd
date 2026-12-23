@@ -1,10 +1,10 @@
 extends Node3D
 
-var pink_mat = preload("res://pink_picker.tres")
-var blue_mat = preload("res://blue_picker.tres")
-var green_mat = preload("res://green_picker.tres")
-var yellow_mat = preload("res://yellow_picker.tres")
-var red_mat = preload("res://red.tres")
+var pink_mat = preload("res://colors/pink_picker.tres")
+var blue_mat = preload("res://colors/blue_picker.tres")
+var green_mat = preload("res://colors/green_picker.tres")
+var yellow_mat = preload("res://colors/yellow_picker.tres")
+var red_mat = preload("res://colors/red.tres")
 
 @export_range(1, 4) var line: int = 1
 

@@ -9,7 +9,7 @@ var notes_data := [
 	{"pos": 1200, "len": 100},
 ]
 
-var note_scale := 0.01
+var note_scale
 
 func _ready() -> void:
 	add_notes()
