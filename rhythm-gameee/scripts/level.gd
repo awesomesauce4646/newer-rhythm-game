@@ -28,7 +28,7 @@ func calc_params():
 	bar_length_in_m = 12
 	quarter_time_in_sec = 60/float(tempo)
 	speed = bar_length_in_m/float(4*quarter_time_in_sec)
-	note_scale = bar_length_in_m/float(4*400)
+	note_scale = bar_length_in_m / 400.0
 	start_pos_in_sec = 0
 
 func load_map():

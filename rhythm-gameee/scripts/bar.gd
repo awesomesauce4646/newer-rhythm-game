@@ -15,7 +15,6 @@ func add_notes() -> void:
 		for note_data in notes_data:
 			var note := note_scn.instantiate()
 			note.line = line + 1
-			note.position = Vector3(0, 0, -float(note_data.pos) * float(note_scale))
+			note.notePos = float(note_data.pos) * float(note_scale)
 			add_child(note)
-			#note.position.y = 0.05
 		line += 1
