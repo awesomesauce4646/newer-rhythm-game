@@ -1,6 +1,8 @@
 # Rhythm Game (WIP)
 
-A simple rhythm game!
+A simple 3D rhythm game that's still in development!
+
+<img width="851" height="647" alt="Screenshot 2026-12-25 200254" src="https://github.com/user-attachments/assets/f7c97d35-f54f-4716-8010-404b5de5da0b" />
 
 ## Controls
 
