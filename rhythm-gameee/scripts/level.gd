@@ -5,7 +5,7 @@ extends Node3D
 
 var audio
 var map
-var audio_file1 = "res://songs/akromatic.ogg"
+var audio_file1 = "res://songs/mental.ogg"
 var map_file = "res://export.json"
 
 var tempo
