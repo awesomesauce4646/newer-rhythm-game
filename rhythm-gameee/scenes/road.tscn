@@ -12,8 +12,8 @@ albedo_color = Color(0.24705882, 0, 0.94509804, 1)
 script = ExtResource("1_my2y2")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2027037176]
-transform = Transform3D(13.5592, 0, 0, 0, 0.01935625, 0, 0, 0, 12.89788, 0.22455597, 0.29957294, -7.9824524)
-size = Vector3(1, 1, 2.237793)
+transform = Transform3D(13.48321, 0, 0, 0, 0.01924777, 0, 0, 0, 12.825595, 0.22455597, 0.29957294, -37.337795)
+size = Vector3(1, 1, 6.80896)
 material = SubResource("StandardMaterial3D_7mycd")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2122696545]

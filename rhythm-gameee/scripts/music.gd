@@ -34,3 +34,8 @@ func _process(delta: float) -> void:
 		song_time_sec = -pre_start_sec
 		if pre_start_sec <= 0.0:
 			start()
+
+
+func _on_audio_stream_player_finished() -> void:
+	await get_tree().create_timer(3.0).timeout
+	get_tree().change_scene_to_file("res://scenes/end_screen.tscn")
