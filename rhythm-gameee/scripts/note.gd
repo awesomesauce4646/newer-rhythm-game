@@ -49,6 +49,7 @@ func collect():
 				collected = true
 				picker.is_collecting = false
 				hide()
+				Global.score = Global.score + 250
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area.is_in_group("picker"):

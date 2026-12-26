@@ -16,3 +16,11 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.22
 [node name="Road" parent="." unique_id=272473358 instance=ExtResource("1_2q6dc")]
 
 [node name="Music" parent="." unique_id=1891279491 instance=ExtResource("3_w8frs")]
+
+[node name="ScoreText" type="RichTextLabel" parent="." unique_id=1687076258]
+offset_left = 22.0
+offset_top = 14.0
+offset_right = 214.0
+offset_bottom = 90.0
+theme_override_font_sizes/normal_font_size = 48
+text = "POINTS"

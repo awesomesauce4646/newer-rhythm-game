@@ -1,30 +1,36 @@
+# music.gd
 extends Node3D
 
-@onready var player = $AudioStreamPlayer
+@onready var player: AudioStreamPlayer = $AudioStreamPlayer
 
-var speed
-var started = false
-var pre_start_duration
-var start_pos_in_sec
+var started: bool = false
+var pre_start_sec: float = 0.0
+var start_pos_sec: float = 0.0
+var song_time_sec: float = -1.0
 
-func _ready() -> void:
-	pass
-	
-func setup(game):
+func setup(game) -> void:
 	player.stream = game.audio
-	
-	speed = game.speed
 	started = false
-	pre_start_duration = game.bar_length_in_m
-	start_pos_in_sec = game.start_pos_in_sec
-	
-func start():
+	start_pos_sec = max(float(game.start_pos_in_sec), 0.0)
+	pre_start_sec = game.bar_length_in_m / max(float(game.speed), 0.001)
+	song_time_sec = -pre_start_sec
+
+func start() -> void:
 	started = true
-	player.play(start_pos_in_sec)
-	
-func _process(delta):
+	player.play(start_pos_sec)
+
+func get_clock_sec() -> float:
 	if not started:
-		pre_start_duration -= speed*delta
-		if pre_start_duration <= 0:
+		return song_time_sec
+	if not player.playing:
+		return start_pos_sec
+	var pos := player.get_playback_position() + AudioServer.get_time_since_last_mix()
+	# Subtract output latency so visuals don't arrive early on WebAudio
+	return pos - AudioServer.get_output_latency()
+
+func _process(delta: float) -> void:
+	if not started:
+		pre_start_sec -= delta
+		song_time_sec = -pre_start_sec
+		if pre_start_sec <= 0.0:
 			start()
-			return

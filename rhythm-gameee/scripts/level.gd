@@ -3,6 +3,8 @@ extends Node3D
 @onready var music_node = $Music
 @onready var road_note = $Road
 
+@onready var score_text = $ScoreText
+
 var audio
 var map
 var audio_file1 = "res://songs/mental.ogg"
@@ -22,7 +24,12 @@ func _ready():
 	
 	music_node.setup(self)
 	road_note.setup(self)
+	Global.score = 0
+	score_text.text = str(Global.score)
 	
+func _process(float):
+	score_text.text = str(Global.score)
+
 func calc_params():
 	tempo = int(map.bpm)
 	bar_length_in_m = 12
