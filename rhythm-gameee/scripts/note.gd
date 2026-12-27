@@ -46,6 +46,7 @@ func collect():
 				$Area3D.set_deferred("monitoring", false)
 				Global.score += 250
 				Global.hits += 1
+				Global.combo += 1
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	if collected or missed:
@@ -63,6 +64,7 @@ func _on_area_3d_area_exited(area: Area3D) -> void:
 		if not collected and not missed and exited_picker:
 			if global_position.z > exited_picker.global_position.z:
 				missed = true
+				Global.combo = 0
 				Global.score -= 150
 				Global.misses += 1
 

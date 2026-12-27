@@ -77,6 +77,7 @@ func _on_lane_pressed(pressed_mat) -> void:
 	if not _has_note_in_lane():
 		Global.score -= 150
 		Global.misses += 1
+		Global.combo = 0
 		is_collecting = false
 
 func _on_lane_released(released_mat) -> void:
