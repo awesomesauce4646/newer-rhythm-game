@@ -5,8 +5,17 @@ var blue_mat = preload("res://colors/blue_picker.tres")
 var green_mat = preload("res://colors/green_picker.tres")
 var yellow_mat = preload("res://colors/yellow_picker.tres")
 var red_mat = preload("res://colors/red.tres")
+var pink_particle = preload("res://colors/pink.tres")
+var blue_particle = preload("res://colors/blue.tres")
+var green_particle = preload("res://colors/green.tres")
+var yellow_particle = preload("res://colors/yellow.tres")
+
 
 @export_range(1, 4) var line: int = 1
+
+@onready var particle = $Particle
+
+
 
 var is_pressed: bool = false
 var is_collecting = false
@@ -19,12 +28,16 @@ func set_material():
 	match line:
 		1:
 			$MeshInstance3D.material_override = blue_mat
+			particle.material_override = blue_particle
 		2:
 			$MeshInstance3D.material_override = green_mat
+			particle.material_override = green_particle
 		3:
 			$MeshInstance3D.material_override = yellow_mat
+			particle.material_override = yellow_particle
 		4:
 			$MeshInstance3D.material_override = pink_mat
+			particle.material_override = pink_particle
 
 func _input(event: InputEvent) -> void:
 	if event.is_echo():
@@ -34,21 +47,25 @@ func _input(event: InputEvent) -> void:
 		1:
 			if event.is_action_pressed("left"):
 				_on_lane_pressed(red_mat)
+				particle.emitting = true
 			elif event.is_action_released("left"):
 				_on_lane_released(blue_mat)
 		2:
 			if event.is_action_pressed("down"):
 				_on_lane_pressed(red_mat)
+				particle.emitting = true
 			elif event.is_action_released("down"):
 				_on_lane_released(green_mat)
 		3:
 			if event.is_action_pressed("up"):
 				_on_lane_pressed(red_mat)
+				particle.emitting = true
 			elif event.is_action_released("up"):
 				_on_lane_released(yellow_mat)
 		4:
 			if event.is_action_pressed("right"):
 				_on_lane_pressed(red_mat)
+				particle.emitting = true
 			elif event.is_action_released("right"):
 				_on_lane_released(pink_mat)
 

@@ -7,6 +7,13 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0v5ce"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_334xg"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_334xg"]
+material = SubResource("StandardMaterial3D_334xg")
+size = Vector3(0.2, 0.2, 0.2)
+
 [node name="NotePicker" type="Node3D" unique_id=1224749466]
 transform = Transform3D(1.9725853, 0, 0, 0, 1, 0, 0, 0, 2.1024227, 0, 0, 0)
 script = ExtResource("1_dilv8")
@@ -20,3 +27,17 @@ mesh = SubResource("BoxMesh_7304a")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=958274786]
 shape = SubResource("BoxShape3D_0v5ce")
+
+[node name="Particle" type="CPUParticles3D" parent="." unique_id=2043923116]
+transform = Transform3D(0.47618154, 0, 0, 0, 0.0024307044, 0, 0, 0, 0.42106003, -0.054195933, 0.10008383, -0.032253463)
+emitting = false
+amount = 30
+lifetime = 0.4
+one_shot = true
+speed_scale = 2.15
+explosiveness = 0.6
+mesh = SubResource("BoxMesh_334xg")
+emission_shape = 1
+emission_sphere_radius = 2.44
+spread = 180.0
+gravity = Vector3(0, 0, 0)
