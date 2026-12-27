@@ -1,6 +1,9 @@
 extends Node
 
 var score = 0
+var combo = 0
+var misses = 0
+var hits = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

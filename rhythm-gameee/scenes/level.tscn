@@ -24,3 +24,36 @@ offset_right = 214.0
 offset_bottom = 90.0
 theme_override_font_sizes/normal_font_size = 48
 text = "POINTS"
+
+[node name="SongTitle" type="RichTextLabel" parent="." unique_id=808112986]
+offset_left = 742.0
+offset_top = 16.0
+offset_right = 1128.0
+offset_bottom = 168.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Now Playing: 
+Mental Test Number 003 by lowtyer"
+
+[node name="ComboText" type="RichTextLabel" parent="." unique_id=2110222777]
+offset_left = 22.0
+offset_top = 250.0
+offset_right = 204.0
+offset_bottom = 333.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Combo:"
+
+[node name="HitsText" type="RichTextLabel" parent="." unique_id=230089957]
+offset_left = 22.0
+offset_top = 327.0
+offset_right = 204.0
+offset_bottom = 410.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Hits:"
+
+[node name="MissesText" type="RichTextLabel" parent="." unique_id=992488567]
+offset_left = 22.0
+offset_top = 404.0
+offset_right = 204.0
+offset_bottom = 487.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Misses:"

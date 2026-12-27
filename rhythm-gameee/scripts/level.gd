@@ -4,6 +4,9 @@ extends Node3D
 @onready var road_note = $Road
 
 @onready var score_text = $ScoreText
+@onready var combo_text = $ComboText
+@onready var hits_text = $HitsText
+@onready var misses_text = $MissesText
 
 var audio
 var map
@@ -26,9 +29,16 @@ func _ready():
 	road_note.setup(self)
 	Global.score = 0
 	score_text.text = str(Global.score)
+	combo_text.text = "Combo: " + str(Global.combo)
+	hits_text.text = "Hits: " + str(Global.hits)
+	misses_text.text = "Misses: " + str(Global.misses)
+
 	
 func _process(float):
 	score_text.text = str(Global.score)
+	combo_text.text = "Combo: " + str(Global.combo)
+	hits_text.text = "Hits: " + str(Global.hits)
+	misses_text.text = "Misses: " + str(Global.misses)
 
 func calc_params():
 	tempo = int(map.bpm)

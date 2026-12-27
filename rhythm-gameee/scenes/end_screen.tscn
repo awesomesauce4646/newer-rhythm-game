@@ -104,15 +104,22 @@ mesh = SubResource("BoxMesh_mvver")
 surface_material_override/0 = SubResource("StandardMaterial3D_pddrx")
 
 [node name="ScoreText" type="Label3D" parent="." unique_id=682937686]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2.5562382, -2.5586157, 2.8862429, 1.7317812)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2.5562382, -2.5586157, 2.9761748, 1.7317812)
 text = "SCORE: POINTS"
 font_size = 80
 outline_size = 24
 horizontal_alignment = 0
 
 [node name="SongTitle" type="Label3D" parent="." unique_id=1290937240]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.5343537, -2.559, 3.7660658, 1.732)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.5343537, -2.559, 3.9612343, 1.732)
 text = "MENTAL TEST NUMBER 003"
+font_size = 48
+outline_size = 24
+horizontal_alignment = 0
+
+[node name="Artist" type="Label3D" parent="." unique_id=1954161014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 42.69778, -2.559, 3.6181557, 1.732)
+text = "by lowtyer"
 font_size = 48
 outline_size = 24
 horizontal_alignment = 0
@@ -121,3 +128,24 @@ horizontal_alignment = 0
 transform = Transform3D(0.7172994, 0, 0, 0, -6.049398e-08, -0.78413206, 0, 1.3839409, -3.42755e-08, 1.8589716, 3.3401315, 1.7102818)
 material_override = SubResource("StandardMaterial3D_jc7ji")
 mesh = SubResource("PlaneMesh_kq7ac")
+
+[node name="ComboText" type="Label3D" parent="." unique_id=256632974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.5343537, -2.559, 2.2569366, 1.732)
+text = "Combo:"
+font_size = 48
+outline_size = 24
+horizontal_alignment = 0
+
+[node name="HitsText" type="Label3D" parent="." unique_id=370781220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.5343537, -2.559, 1.7627132, 1.732)
+text = "Hits: "
+font_size = 48
+outline_size = 24
+horizontal_alignment = 0
+
+[node name="MissesText" type="Label3D" parent="." unique_id=1919857044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.5343537, -2.559, 1.2726882, 1.732)
+text = "Misses:"
+font_size = 48
+outline_size = 24
+horizontal_alignment = 0
