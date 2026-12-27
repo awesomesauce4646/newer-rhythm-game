@@ -26,10 +26,10 @@ theme_override_font_sizes/normal_font_size = 48
 text = "POINTS"
 
 [node name="SongTitle" type="RichTextLabel" parent="." unique_id=808112986]
-offset_left = 742.0
-offset_top = 16.0
-offset_right = 1128.0
-offset_bottom = 168.0
+offset_left = 799.0
+offset_top = 23.0
+offset_right = 1185.0
+offset_bottom = 175.0
 theme_override_font_sizes/normal_font_size = 32
 text = "Now Playing: 
 Mental Test Number 003 by lowtyer"

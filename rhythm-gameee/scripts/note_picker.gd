@@ -11,12 +11,10 @@ var red_mat = preload("res://colors/red.tres")
 var is_pressed: bool = false
 var is_collecting = false
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	set_process_input(true)
 	set_material()
-	
+
 func set_material():
 	match line:
 		1:
@@ -28,50 +26,58 @@ func set_material():
 		4:
 			$MeshInstance3D.material_override = pink_mat
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _input(event: InputEvent) -> void:
+	if event.is_echo():
+		return
+
 	match line:
 		1:
 			if event.is_action_pressed("left"):
-				is_pressed = true
-				is_collecting = true
-				$MeshInstance3D.material_override = red_mat
+				_on_lane_pressed(red_mat)
 			elif event.is_action_released("left"):
-				is_pressed = false
-				$MeshInstance3D.material_override = blue_mat
-				is_collecting = false
+				_on_lane_released(blue_mat)
 		2:
 			if event.is_action_pressed("down"):
-				is_pressed = true
-				$MeshInstance3D.material_override = red_mat
-				is_collecting = true
+				_on_lane_pressed(red_mat)
 			elif event.is_action_released("down"):
-				is_pressed = false
-				$MeshInstance3D.material_override = green_mat
-				is_collecting = false
+				_on_lane_released(green_mat)
 		3:
 			if event.is_action_pressed("up"):
-				is_pressed = true
-				$MeshInstance3D.material_override = red_mat
-				is_collecting = true
+				_on_lane_pressed(red_mat)
 			elif event.is_action_released("up"):
-				is_pressed = false
-				$MeshInstance3D.material_override = yellow_mat
-				is_collecting = false
+				_on_lane_released(yellow_mat)
 		4:
 			if event.is_action_pressed("right"):
-				is_pressed = true
-				$MeshInstance3D.material_override = red_mat
-				is_collecting = true
+				_on_lane_pressed(red_mat)
 			elif event.is_action_released("right"):
-				is_pressed = false
-				$MeshInstance3D.material_override = pink_mat
-				is_collecting = false
+				_on_lane_released(pink_mat)
 
+func _on_lane_pressed(pressed_mat) -> void:
+	is_pressed = true
+	is_collecting = true
+	$MeshInstance3D.material_override = pressed_mat
+
+	if not _has_note_in_lane():
+		Global.score -= 150
+		Global.misses += 1
+		is_collecting = false
+
+func _on_lane_released(released_mat) -> void:
+	is_pressed = false
+	$MeshInstance3D.material_override = released_mat
+	is_collecting = false
+
+func _has_note_in_lane() -> bool:
+	var areas = $Area3D.get_overlapping_areas()
+	for area in areas:
+		var note = area.get_parent()
+		if area.is_in_group("notes") or (note and note.is_in_group("notes")):
+			if note and not note.collected and note.line == line:
+				return true
+	return false
 
 func _process(delta):
 	if is_pressed:
-		self.scale = Vector3(1.772,.8,1.901)
+		self.scale = Vector3(1.772, 0.8, 1.901)
 	else:
-		self.scale = Vector3(1.972,1,2.101)
+		self.scale = Vector3(1.972, 1, 2.101)
