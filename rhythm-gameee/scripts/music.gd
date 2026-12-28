@@ -1,4 +1,3 @@
-# music.gd
 extends Node3D
 
 @onready var player: AudioStreamPlayer = $AudioStreamPlayer
@@ -17,6 +16,7 @@ func setup(game) -> void:
 
 func start() -> void:
 	started = true
+	song_time_sec = start_pos_sec
 	player.play(start_pos_sec)
 
 func get_clock_sec() -> float:
@@ -26,15 +26,19 @@ func get_clock_sec() -> float:
 		return start_pos_sec
 	var pos := player.get_playback_position() + AudioServer.get_time_since_last_mix()
 	# Subtract output latency so visuals don't arrive early on WebAudio
-	return pos - AudioServer.get_output_latency()
+	return maxf(0.0, pos - AudioServer.get_output_latency())
+
+func get_song_time_sec() -> float:
+	return get_clock_sec()
 
 func _process(delta: float) -> void:
 	if not started:
 		pre_start_sec -= delta
-		song_time_sec = -pre_start_sec
 		if pre_start_sec <= 0.0:
+			pre_start_sec = 0.0
 			start()
-
+		else:
+			song_time_sec = -pre_start_sec
 
 func _on_audio_stream_player_finished() -> void:
 	await get_tree().create_timer(3.0).timeout

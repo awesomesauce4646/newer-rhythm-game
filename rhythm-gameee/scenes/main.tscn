@@ -134,6 +134,13 @@ horizontal_alignment = 0
 [node name="SettingsCam" type="Camera3D" parent="." unique_id=541862166]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.0239487, 2.9971144, 0.73699296)
 
+[node name="SpeedText" type="Label3D" parent="." unique_id=705422408]
+transform = Transform3D(-4.371139e-08, 0, 6.5343537, 0, 1, 0, -1, 0, -2.8562567e-07, -6.3475995, 3.6718154, 3.3830385)
+text = "Speed Multiplier:"
+font_size = 48
+outline_size = 24
+horizontal_alignment = 0
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
