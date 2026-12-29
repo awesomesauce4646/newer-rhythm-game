@@ -10,8 +10,14 @@ var song_time_sec: float = -1.0
 func setup(game) -> void:
 	player.stream = game.audio
 	started = false
-	start_pos_sec = max(float(game.start_pos_in_sec), 0.0)
-	pre_start_sec = game.bar_length_in_m / max(float(game.speed), 0.001)
+	start_pos_sec = maxf(float(game.start_pos_in_sec), 0.0)
+	pre_start_sec = game.bar_length_in_m / maxf(float(game.speed), 0.001)
+	song_time_sec = -pre_start_sec
+
+func update_lead_in(game) -> void:
+	if started:
+		return
+	pre_start_sec = game.bar_length_in_m / maxf(float(game.speed), 0.001)
 	song_time_sec = -pre_start_sec
 
 func start() -> void:
@@ -24,9 +30,7 @@ func get_clock_sec() -> float:
 		return song_time_sec
 	if not player.playing:
 		return start_pos_sec
-	var pos := player.get_playback_position() + AudioServer.get_time_since_last_mix()
-	# Subtract output latency so visuals don't arrive early on WebAudio
-	return maxf(0.0, pos - AudioServer.get_output_latency())
+	return maxf(0.0, player.get_playback_position() + AudioServer.get_time_since_last_mix())
 
 func get_song_time_sec() -> float:
 	return get_clock_sec()
