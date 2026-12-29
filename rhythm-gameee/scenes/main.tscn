@@ -141,6 +141,57 @@ font_size = 48
 outline_size = 24
 horizontal_alignment = 0
 
+[node name="Multiplier1" type="Button" parent="." unique_id=806507108]
+visible = false
+offset_left = 496.0
+offset_top = 198.0
+offset_right = 555.0
+offset_bottom = 256.0
+theme_override_font_sizes/font_size = 32
+text = "1x"
+
+[node name="Multiplier1_5" type="Button" parent="." unique_id=1282296210]
+visible = false
+offset_left = 573.0
+offset_top = 198.0
+offset_right = 654.0
+offset_bottom = 256.0
+theme_override_font_sizes/font_size = 32
+text = "1.5x"
+
+[node name="Multiplier2_5" type="Button" parent="." unique_id=1018581914]
+visible = false
+offset_left = 756.0
+offset_top = 198.0
+offset_right = 840.0
+offset_bottom = 256.0
+theme_override_font_sizes/font_size = 32
+text = "2.5x"
+
+[node name="Multiplier2" type="Button" parent="." unique_id=970863504]
+visible = false
+offset_left = 675.0
+offset_top = 198.0
+offset_right = 730.0
+offset_bottom = 257.0
+theme_override_font_sizes/font_size = 32
+text = "2x"
+
+[node name="Multiplier3" type="Button" parent="." unique_id=51876195]
+visible = false
+offset_left = 864.0
+offset_top = 198.0
+offset_right = 922.41156
+offset_bottom = 256.0
+scale = Vector2(0.99295425, 1)
+theme_override_font_sizes/font_size = 32
+text = "3x"
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Multiplier1" to="." method="_on_multiplier_1_pressed"]
+[connection signal="pressed" from="Multiplier1_5" to="." method="_on_multiplier_1_5_pressed"]
+[connection signal="pressed" from="Multiplier2_5" to="." method="_on_multiplier_2_5_pressed"]
+[connection signal="pressed" from="Multiplier2" to="." method="_on_multiplier_2_pressed"]
+[connection signal="pressed" from="Multiplier3" to="." method="_on_multiplier_3_pressed"]

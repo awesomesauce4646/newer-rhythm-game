@@ -4,7 +4,6 @@ var bar_scn = preload("res://scenes/bar.tscn")
 var bars = []
 
 @export var timing_offset_ms: float = -1400.0
-@export var offset_0_5x_ms: float = -1533.3
 @export var offset_1x_ms: float = -1400.0
 @export var offset_1_5x_ms: float = -1266.7
 @export var offset_2x_ms: float = -1133.3
@@ -39,7 +38,7 @@ func apply_speed_change(game, current_song_time_sec: float) -> void:
 	_rebuild_bars_from_time(current_song_time_sec)
 
 func set_speed_mult(mult: float) -> void:
-	speed_mult = clampf(mult, 0.5, 3.0)
+	speed_mult = clampf(mult, 1, 3.0)
 
 func set_song_time(time_sec: float) -> void:
 	song_time_sec = time_sec
@@ -48,8 +47,6 @@ func get_active_offset_ms() -> float:
 	if not use_per_speed_offset:
 		return timing_offset_ms
 
-	if is_equal_approx(speed_mult, 0.5):
-		return offset_0_5x_ms
 	if is_equal_approx(speed_mult, 1.0):
 		return offset_1x_ms
 	if is_equal_approx(speed_mult, 1.5):
@@ -61,9 +58,8 @@ func get_active_offset_ms() -> float:
 	if is_equal_approx(speed_mult, 3.0):
 		return offset_3x_ms
 
-	var speeds := [0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+	var speeds := [1.0, 1.5, 2.0, 2.5, 3.0]
 	var offsets := [
-		offset_0_5x_ms,
 		offset_1x_ms,
 		offset_1_5x_ms,
 		offset_2x_ms,

@@ -6,10 +6,16 @@ extends Node3D
 @onready var play_button = $Button
 @onready var settings_button = $SettingsButton
 @onready var back_button = $BackButton
+@onready var multi_button1 = $Multiplier1
+@onready var multi_button2 = $Multiplier1_5
+@onready var multi_button3 = $Multiplier2
+@onready var multi_button4 = $Multiplier2_5
+@onready var multi_button5 = $Multiplier3
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	back_button.hide()
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -27,6 +33,11 @@ func _on_settings_button_pressed() -> void:
 	title.hide()
 	settings_button.hide()
 	back_button.show()
+	multi_button1.show()
+	multi_button2.show()
+	multi_button3.show()
+	multi_button4.show()
+	multi_button5.show()
 
 
 func _on_back_button_pressed() -> void:
@@ -35,4 +46,29 @@ func _on_back_button_pressed() -> void:
 	title.show()
 	settings_button.show()
 	back_button.hide()
+	multi_button1.hide()
+	multi_button2.hide()
+	multi_button3.hide()
+	multi_button4.hide()
+	multi_button5.hide()
 	
+
+
+func _on_multiplier_1_pressed() -> void:
+	Global.scroll_speed_mult = 1
+
+
+func _on_multiplier_1_5_pressed() -> void:
+	Global.scroll_speed_mult = 1.5
+
+
+func _on_multiplier_2_5_pressed() -> void:
+	Global.scroll_speed_mult = 2.5
+
+
+func _on_multiplier_2_pressed() -> void:
+	Global.scroll_speed_mult = 2
+
+
+func _on_multiplier_3_pressed() -> void:
+	Global.scroll_speed_mult = 3
