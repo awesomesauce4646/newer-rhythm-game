@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clxm86mriqtbe"
-path="res://.godot/imported/rhythmgame.apple-touch-icon.png-33edb8841861121c45c68315f48bb5d5.ctex"
+uid="uid://qbn3ubdcknsf"
+path="res://.godot/imported/index.png-de14850a4c2320eaddca8799ea52db2b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://export/rhythmgame.apple-touch-icon.png"
-dest_files=["res://.godot/imported/rhythmgame.apple-touch-icon.png-33edb8841861121c45c68315f48bb5d5.ctex"]
+source_file="res://export/index.png"
+dest_files=["res://.godot/imported/index.png-de14850a4c2320eaddca8799ea52db2b.ctex"]
 
 [params]
 

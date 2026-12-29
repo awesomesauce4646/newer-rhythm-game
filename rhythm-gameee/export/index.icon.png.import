@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b47nesrl1cd5v"
-path="res://.godot/imported/rhythmgame.icon.png-ec03797369170f0169051cc2a5329d36.ctex"
+uid="uid://6fygplloh6pm"
+path="res://.godot/imported/index.icon.png-3b121a4922cb9cfa20e3529a349a6f72.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://export/rhythmgame.icon.png"
-dest_files=["res://.godot/imported/rhythmgame.icon.png-ec03797369170f0169051cc2a5329d36.ctex"]
+source_file="res://export/index.icon.png"
+dest_files=["res://.godot/imported/index.icon.png-3b121a4922cb9cfa20e3529a349a6f72.ctex"]
 
 [params]
 
