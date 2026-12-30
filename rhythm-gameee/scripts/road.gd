@@ -1,3 +1,4 @@
+
 extends Node3D
 
 var bar_scn = preload("res://scenes/bar.tscn")
@@ -123,7 +124,6 @@ func _process(_delta: float):
 
 	var current_bar_float := song_time_sec / bar_duration_sec
 
-	# Recycle bars once they have passed behind the receptor by 1.5 bars
 	while bars.size() > 0:
 		var oldest_bar = bars[0]
 		var oldest_index: int = oldest_bar.get_meta("bar_index", 0)

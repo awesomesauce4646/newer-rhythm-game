@@ -17,6 +17,12 @@ You can play it at: https://marygoat.itch.io/3d-rhythm-game-wip
 
 - One playable song (30 seconds)
 
+- Settings: Change your speed
+
+# What differs from the tutorial?
+
+The map, UI, and settings are all mine.
+
 ## Credits
 
 I used a Youtube tutorial series to help me start this project. Here is the link to their channel: https://www.youtube.com/@vctruniq1862

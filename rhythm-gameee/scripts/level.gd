@@ -1,3 +1,4 @@
+
 extends Node3D
 
 @onready var music_node = $Music
@@ -25,6 +26,11 @@ var speed
 var note_scale
 var start_pos_in_sec
 
+var _last_score := 2147483647
+var _last_combo := 2147483647
+var _last_hits := 2147483647
+var _last_misses := 2147483647
+
 func _ready():
 	audio = load(audio_file1)
 	map = load_map()
@@ -37,18 +43,26 @@ func _ready():
 	Global.combo = 0
 	Global.hits = 0
 	Global.misses = 0
-	_refresh_hud()
+	_refresh_hud(true)
 
 func _process(_delta: float):
 	if road_note.has_method("set_song_time"):
 		road_note.set_song_time(_get_song_time_sec())
-	_refresh_hud()
+	_refresh_hud(false)
 
-func _refresh_hud():
-	score_text.text = str(Global.score)
-	combo_text.text = "Combo: " + str(Global.combo)
-	hits_text.text = "Hits: " + str(Global.hits)
-	misses_text.text = "Misses: " + str(Global.misses)
+func _refresh_hud(force := false):
+	if force or Global.score != _last_score:
+		_last_score = Global.score
+		score_text.text = str(_last_score)
+	if force or Global.combo != _last_combo:
+		_last_combo = Global.combo
+		combo_text.text = "Combo: " + str(_last_combo)
+	if force or Global.hits != _last_hits:
+		_last_hits = Global.hits
+		hits_text.text = "Hits: " + str(_last_hits)
+	if force or Global.misses != _last_misses:
+		_last_misses = Global.misses
+		misses_text.text = "Misses: " + str(_last_misses)
 
 func _get_song_time_sec() -> float:
 	if music_node == null:
@@ -71,7 +85,7 @@ func _get_global_speed_mult() -> float:
 
 func calc_params():
 	var mult := _get_global_speed_mult()
-	tempo = int(map.bpm)
+	tempo = int(map.get("bpm", 120))
 	quarter_time_in_sec = 60.0 / float(tempo)
 	bar_duration_sec = 4.0 * quarter_time_in_sec
 	bar_length_in_m = base_bar_length_m * mult
@@ -91,8 +105,11 @@ func set_scroll_speed(new_mult: float) -> void:
 
 func load_map():
 	var file := FileAccess.open(map_file, FileAccess.READ)
+	if file == null:
+		return {}
 	var content := file.get_as_text()
 	file.close()
 	var json := JSON.new()
-	json.parse(content)
+	if json.parse(content) != OK or typeof(json.data) != TYPE_DICTIONARY:
+		return {}
 	return json.data

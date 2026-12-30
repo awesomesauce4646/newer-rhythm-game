@@ -1,3 +1,4 @@
+
 extends Node3D
 
 @onready var player: AudioStreamPlayer = $AudioStreamPlayer
@@ -7,12 +8,17 @@ var pre_start_sec: float = 0.0
 var start_pos_sec: float = 0.0
 var song_time_sec: float = -1.0
 
+var clock_start_usec: int = 0
+var last_clock_sec: float = 0.0
+
 func setup(game) -> void:
 	player.stream = game.audio
 	started = false
 	start_pos_sec = maxf(float(game.start_pos_in_sec), 0.0)
 	pre_start_sec = game.bar_length_in_m / maxf(float(game.speed), 0.001)
 	song_time_sec = -pre_start_sec
+	last_clock_sec = song_time_sec
+	clock_start_usec = 0
 
 func update_lead_in(game) -> void:
 	if started:
@@ -23,14 +29,18 @@ func update_lead_in(game) -> void:
 func start() -> void:
 	started = true
 	song_time_sec = start_pos_sec
+	last_clock_sec = start_pos_sec
+	clock_start_usec = Time.get_ticks_usec()
 	player.play(start_pos_sec)
 
 func get_clock_sec() -> float:
 	if not started:
 		return song_time_sec
 	if not player.playing:
-		return start_pos_sec
-	return maxf(0.0, player.get_playback_position() + AudioServer.get_time_since_last_mix())
+		return last_clock_sec
+	var elapsed := float(Time.get_ticks_usec() - clock_start_usec) / 1000000.0
+	last_clock_sec = start_pos_sec + elapsed
+	return last_clock_sec
 
 func get_song_time_sec() -> float:
 	return get_clock_sec()

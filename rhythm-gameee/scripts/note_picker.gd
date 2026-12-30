@@ -1,3 +1,4 @@
+
 extends Node3D
 
 var pink_mat = preload("res://colors/pink_picker.tres")
@@ -10,12 +11,9 @@ var blue_particle = preload("res://colors/blue.tres")
 var green_particle = preload("res://colors/green.tres")
 var yellow_particle = preload("res://colors/yellow.tres")
 
-
 @export_range(1, 4) var line: int = 1
 
 @onready var particle = $Particle
-
-
 
 var is_pressed: bool = false
 var is_collecting = false
@@ -74,7 +72,8 @@ func _on_lane_pressed(pressed_mat) -> void:
 	is_collecting = true
 	$MeshInstance3D.material_override = pressed_mat
 
-	if not _has_note_in_lane():
+	var had_note := _has_note_in_lane()
+	if not had_note:
 		Global.score -= 150
 		Global.misses += 1
 		Global.combo = 0
@@ -94,7 +93,7 @@ func _has_note_in_lane() -> bool:
 				return true
 	return false
 
-func _process(delta):
+func _process(_delta):
 	if is_pressed:
 		self.scale = Vector3(1.772, 0.8, 1.901)
 	else:
