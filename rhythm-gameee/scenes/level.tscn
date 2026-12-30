@@ -4,7 +4,15 @@
 [ext_resource type="Script" uid="uid://b4rqay5x4lwdx" path="res://scripts/level.gd" id="1_w7c3h"]
 [ext_resource type="PackedScene" uid="uid://ckfytb88hcp4i" path="res://scenes/music.tscn" id="3_w8frs"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mvver"]
+bg_color = Color(0.7773591, 0.14715183, 0.99999994, 0.59607846)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+
 [node name="Level" type="Node3D" unique_id=1527146745]
+process_mode = 3
 script = ExtResource("1_w7c3h")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1083033525]
@@ -61,3 +69,32 @@ offset_right = 204.0
 offset_bottom = 487.0
 theme_override_font_sizes/normal_font_size = 32
 text = "Misses:"
+
+[node name="PauseMenu" type="Panel" parent="." unique_id=1532199008]
+visible = false
+offset_left = 85.0
+offset_top = 72.0
+offset_right = 1069.0
+offset_bottom = 583.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mvver")
+
+[node name="ScoreText" type="RichTextLabel" parent="PauseMenu" unique_id=83005805]
+layout_mode = 0
+offset_left = 358.0
+offset_top = 16.0
+offset_right = 609.0
+offset_bottom = 105.0
+theme_override_font_sizes/normal_font_size = 64
+text = "PAUSED"
+
+[node name="BackButton" type="Button" parent="PauseMenu" unique_id=466257694]
+layout_mode = 0
+offset_left = 668.0
+offset_top = 408.0
+offset_right = 961.0
+offset_bottom = 483.0
+theme_override_font_sizes/font_size = 48
+text = "MAIN MENU
+"
+
+[connection signal="pressed" from="PauseMenu/BackButton" to="." method="_on_back_button_pressed"]

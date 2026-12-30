@@ -1,4 +1,3 @@
-
 extends Node3D
 
 var pink_mat = preload("res://colors/pink_picker.tres")
@@ -17,10 +16,19 @@ var yellow_particle = preload("res://colors/yellow.tres")
 
 var is_pressed: bool = false
 var is_collecting = false
+var paused: bool = false
 
 func _ready() -> void:
 	set_process_input(true)
 	set_material()
+
+func _get_lane_material() -> Material:
+	match line:
+		1: return blue_mat
+		2: return green_mat
+		3: return yellow_mat
+		4: return pink_mat
+	return blue_mat
 
 func set_material():
 	match line:
@@ -37,35 +45,49 @@ func set_material():
 			$MeshInstance3D.material_override = pink_mat
 			particle.material_override = pink_particle
 
+func set_paused(value: bool) -> void:
+	paused = value
+	if paused:
+		# Clear active press/collect state so pausing mid-hold doesn't leak misses or stuck visuals
+		is_pressed = false
+		is_collecting = false
+		particle.emitting = false
+		$MeshInstance3D.material_override = _get_lane_material()
+		self.scale = Vector3(1.972, 1, 2.101)
+
 func _input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
 
+	var action_pressed := ""
+	var action_released := ""
+	var released_mat: Material = _get_lane_material()
+
 	match line:
 		1:
-			if event.is_action_pressed("left"):
-				_on_lane_pressed(red_mat)
-				particle.emitting = true
-			elif event.is_action_released("left"):
-				_on_lane_released(blue_mat)
+			action_pressed = "left"
+			action_released = "left"
 		2:
-			if event.is_action_pressed("down"):
-				_on_lane_pressed(red_mat)
-				particle.emitting = true
-			elif event.is_action_released("down"):
-				_on_lane_released(green_mat)
+			action_pressed = "down"
+			action_released = "down"
 		3:
-			if event.is_action_pressed("up"):
-				_on_lane_pressed(red_mat)
-				particle.emitting = true
-			elif event.is_action_released("up"):
-				_on_lane_released(yellow_mat)
+			action_pressed = "up"
+			action_released = "up"
 		4:
-			if event.is_action_pressed("right"):
-				_on_lane_pressed(red_mat)
-				particle.emitting = true
-			elif event.is_action_released("right"):
-				_on_lane_released(pink_mat)
+			action_pressed = "right"
+			action_released = "right"
+
+	# Always allow releases to clean up state, even if paused
+	if event.is_action_released(action_released):
+		_on_lane_released(released_mat)
+		return
+
+	if paused or get_tree().paused:
+		return
+
+	if event.is_action_pressed(action_pressed):
+		_on_lane_pressed(red_mat)
+		particle.emitting = true
 
 func _on_lane_pressed(pressed_mat) -> void:
 	is_pressed = true
@@ -94,6 +116,9 @@ func _has_note_in_lane() -> bool:
 	return false
 
 func _process(_delta):
+	if paused:
+		return
+
 	if is_pressed:
 		self.scale = Vector3(1.772, 0.8, 1.901)
 	else:
