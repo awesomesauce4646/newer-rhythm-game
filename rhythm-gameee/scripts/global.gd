@@ -5,6 +5,9 @@ var score = 0
 var combo = 0
 var hits = 0
 var misses = 0
+var perfects = 0
+var greats = 0
+var okays = 0
 
 var scroll_speed_mult = 1
 

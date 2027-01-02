@@ -23,10 +23,10 @@ transform = Transform3D(1, 0, 0, 0, 0.20118305, 0, 0, 0, 1, 0, 0, 0)
 material_override = ExtResource("2_334xg")
 mesh = SubResource("BoxMesh_7304a")
 
-[node name="Area3D" type="Area3D" parent="." unique_id=1459929811 groups=["picker"]]
+[node name="AreaPerfect" type="Area3D" parent="." unique_id=1459929811 groups=["picker"]]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=958274786]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaPerfect" unique_id=958274786]
 shape = SubResource("BoxShape3D_0v5ce")
 
 [node name="Particle" type="CPUParticles3D" parent="." unique_id=2043923116]
@@ -42,3 +42,16 @@ emission_shape = 1
 emission_sphere_radius = 2.44
 spread = 180.0
 gravity = Vector3(0, 0, 0)
+
+[node name="AreaGreat" type="Area3D" parent="." unique_id=46178987 groups=["picker"]]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaGreat" unique_id=332660753]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("BoxShape3D_0v5ce")
+
+[node name="AreaOkay" type="Area3D" parent="." unique_id=522282377 groups=["picker"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaOkay" unique_id=1841896918]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("BoxShape3D_0v5ce")

@@ -9,6 +9,11 @@ extends Node3D
 @onready var misses_text = $MissesText
 @onready var pause_menu = $PauseMenu
 @onready var title_text = $SongTitle
+@onready var judgement_text = $JudgementText
+
+var current_judgement = ""
+var _judgement_timer := 0.0
+const JUDGEMENT_SHOW_SEC := 0.45
 
 var base_bar_length_m := 12.0
 var min_speed_mult := 0.5
@@ -37,10 +42,14 @@ var _last_hits := 2147483647
 var _last_misses := 2147483647
 
 func _ready():
+	add_to_group("level")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	audio = load(audio_file1)
 	map = load_map()
 	calc_params()
+
+	if judgement_text:
+		judgement_text.text = ""
 
 	music_node.setup(self)
 	road_note.setup(self)
@@ -51,10 +60,12 @@ func _ready():
 	Global.misses = 0
 	_refresh_hud(true)
 
-func _process(_delta: float):
+func _process(delta: float):
 	if paused:
 		_refresh_hud(false)
 		return
+
+	_tick_judgement(delta)
 
 	if road_note.has_method("set_song_time"):
 		road_note.set_song_time(_get_song_time_sec())
@@ -72,12 +83,10 @@ func _input(event: InputEvent) -> void:
 			combo_text.hide()
 			hits_text.hide()
 			misses_text.hide()
+			if judgement_text:
+				judgement_text.hide()
 		elif not is_resuming:
 			pause_menu.hide()
-			combo_text.show()
-			hits_text.show()
-			misses_text.show()
-			title_text.show()
 			_unpause_after_delay(1.0)
 
 func _unpause_after_delay(delay_sec: float) -> void:
@@ -92,6 +101,12 @@ func _unpause_after_delay(delay_sec: float) -> void:
 		return
 
 	is_resuming = false
+	combo_text.show()
+	hits_text.show()
+	misses_text.show()
+	title_text.show()
+	if judgement_text:
+		judgement_text.show()
 	_set_paused(false)
 
 func _set_paused(value: bool) -> void:
@@ -109,6 +124,32 @@ func _set_paused(value: bool) -> void:
 
 	if road_note.has_method("set_paused"):
 		road_note.set_paused(paused)
+
+func show_judgement(tier: String) -> void:
+	if tier == "" or judgement_text == null:
+		return
+	current_judgement = tier
+	_judgement_timer = JUDGEMENT_SHOW_SEC
+	judgement_text.text = tier
+	judgement_text.show()
+
+	match tier:
+		"PERFECT":
+			judgement_text.modulate = Color("#ffd166")
+		"GREAT":
+			judgement_text.modulate = Color("#06d6a0")
+		"OKAY":
+			judgement_text.modulate = Color("#4cc9f0")
+		"MISS":
+			judgement_text.modulate = Color("#ef476f")
+
+func _tick_judgement(delta: float) -> void:
+	if _judgement_timer <= 0.0:
+		return
+	_judgement_timer -= delta
+	if _judgement_timer <= 0.0 and judgement_text:
+		current_judgement = ""
+		judgement_text.text = ""
 
 func _refresh_hud(force := false):
 	if force or Global.score != _last_score:
@@ -173,7 +214,6 @@ func load_map():
 	if json.parse(content) != OK or typeof(json.data) != TYPE_DICTIONARY:
 		return {}
 	return json.data
-
 
 func _on_back_button_pressed() -> void:
 	_set_paused(false)

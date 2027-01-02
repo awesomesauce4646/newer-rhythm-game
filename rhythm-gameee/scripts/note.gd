@@ -1,4 +1,3 @@
-
 extends Node3D
 
 var blue_mat = preload("res://colors/blue.tres")
@@ -12,6 +11,8 @@ var is_colliding = false
 var collected = false
 var missed = false
 var picker = null
+
+var _overlapping_zones: Dictionary = {} # Area3D -> picker node
 
 @onready var _mesh: MeshInstance3D = $MeshInstance3D
 @onready var _area: Area3D = $Area3D
@@ -41,15 +42,46 @@ func apply_position() -> void:
 		4: x = 4.748
 	position = Vector3(x, 0.0, -notePos)
 
+func _notify_judgement(target_picker, tier: String) -> void:
+	if target_picker == null:
+		return
+	target_picker.last_judgement = tier
+	var tree = target_picker.get_tree()
+	if tree == null:
+		return
+	var level = tree.get_first_node_in_group("level")
+	if level == null:
+		level = tree.current_scene
+	if level and level.has_method("show_judgement"):
+		level.show_judgement(tier)
+
 func collect():
-	if is_colliding and picker and picker.is_collecting and picker.line == line:
-		collected = true
-		picker.is_collecting = false
-		visible = false
-		_area.set_deferred("monitorable", false)
-		Global.score += 250
-		Global.hits += 1
-		Global.combo += 1
+	if not is_colliding or picker == null or not picker.is_collecting or picker.line != line:
+		return
+
+	var info := {"tier": "OKAY", "points": 100, "rank": 1}
+	if picker.has_method("get_judgement_for_note_area"):
+		info = picker.get_judgement_for_note_area(_area)
+		if info["rank"] == 0:
+			return
+
+	collected = true
+	picker.is_collecting = false
+	visible = false
+	_area.set_deferred("monitorable", false)
+	Global.score += info["points"]
+	Global.hits += 1
+	Global.combo += 1
+	_notify_judgement(picker, info["tier"])
+
+func _refresh_picker_ref() -> void:
+	picker = null
+	for zone_area in _overlapping_zones.keys():
+		var candidate = _overlapping_zones[zone_area]
+		if is_instance_valid(candidate) and candidate.line == line:
+			picker = candidate
+			break
+	is_colliding = picker != null
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	if collected or missed:
@@ -57,18 +89,27 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area.is_in_group("picker"):
 		var candidate = area.get_parent()
 		if candidate and candidate.line == line:
-			is_colliding = true
-			picker = candidate
+			_overlapping_zones[area] = candidate
+			_refresh_picker_ref()
 
 func _on_area_3d_area_exited(area: Area3D) -> void:
-	if area.is_in_group("picker"):
-		var exited_picker = area.get_parent()
-		if exited_picker == picker:
-			is_colliding = false
-			if not collected and not missed and exited_picker:
-				if global_position.z > exited_picker.global_position.z:
-					missed = true
-					Global.combo = 0
-					Global.score -= 150
-					Global.misses += 1
-			picker = null
+	if not _overlapping_zones.has(area):
+		return
+
+	var exited_picker = _overlapping_zones[area]
+	_overlapping_zones.erase(area)
+	_refresh_picker_ref()
+
+	var still_in_this_picker := false
+	for zone_area in _overlapping_zones.keys():
+		if _overlapping_zones[zone_area] == exited_picker:
+			still_in_this_picker = true
+			break
+
+	if not collected and not missed and not still_in_this_picker and exited_picker:
+		if global_position.z > exited_picker.global_position.z:
+			missed = true
+			Global.combo = 0
+			Global.score -= 150
+			Global.misses += 1
+			_notify_judgement(exited_picker, "MISS")

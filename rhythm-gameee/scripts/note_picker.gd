@@ -10,13 +10,24 @@ var blue_particle = preload("res://colors/blue.tres")
 var green_particle = preload("res://colors/green.tres")
 var yellow_particle = preload("res://colors/yellow.tres")
 
+const SCORE_PERFECT := 300
+const SCORE_GREAT := 200
+const SCORE_OKAY := 100
+
 @export_range(1, 4) var line: int = 1
+@export var perfect_area_path: NodePath = ^"AreaPerfect"
+@export var great_area_path: NodePath = ^"AreaGreat"
+@export var okay_area_path: NodePath = ^"AreaOkay"
 
 @onready var particle = $Particle
+@onready var area_perfect: Area3D = get_node_or_null(perfect_area_path)
+@onready var area_great: Area3D = get_node_or_null(great_area_path)
+@onready var area_okay: Area3D = get_node_or_null(okay_area_path)
 
 var is_pressed: bool = false
 var is_collecting = false
 var paused: bool = false
+var last_judgement: String = ""
 
 func _ready() -> void:
 	set_process_input(true)
@@ -48,7 +59,6 @@ func set_material():
 func set_paused(value: bool) -> void:
 	paused = value
 	if paused:
-		# Clear active press/collect state so pausing mid-hold doesn't leak misses or stuck visuals
 		is_pressed = false
 		is_collecting = false
 		particle.emitting = false
@@ -77,7 +87,6 @@ func _input(event: InputEvent) -> void:
 			action_pressed = "right"
 			action_released = "right"
 
-	# Always allow releases to clean up state, even if paused
 	if event.is_action_released(action_released):
 		_on_lane_released(released_mat)
 		return
@@ -89,31 +98,63 @@ func _input(event: InputEvent) -> void:
 		_on_lane_pressed(red_mat)
 		particle.emitting = true
 
+func _notify_level_judgement(tier: String) -> void:
+	last_judgement = tier
+	var tree := get_tree()
+	if tree == null:
+		return
+	var level := tree.get_first_node_in_group("level")
+	if level == null:
+		level = tree.current_scene
+	if level and level.has_method("show_judgement"):
+		level.show_judgement(tier)
+
 func _on_lane_pressed(pressed_mat) -> void:
 	is_pressed = true
 	is_collecting = true
 	$MeshInstance3D.material_override = pressed_mat
 
-	var had_note := _has_note_in_lane()
-	if not had_note:
+	var hit_note := _find_best_note_in_lane()
+	if hit_note == null:
 		Global.score -= 150
 		Global.misses += 1
 		Global.combo = 0
 		is_collecting = false
+		_notify_level_judgement("MISS")
 
 func _on_lane_released(released_mat) -> void:
 	is_pressed = false
 	$MeshInstance3D.material_override = released_mat
 	is_collecting = false
 
-func _has_note_in_lane() -> bool:
-	var areas = $Area3D.get_overlapping_areas()
-	for area in areas:
-		var note = area.get_parent()
-		if area.is_in_group("notes") or (note and note.is_in_group("notes")):
-			if note and not note.collected and note.line == line:
-				return true
-	return false
+func get_judgement_for_note_area(note_area: Area3D) -> Dictionary:
+	if area_perfect and area_perfect.overlaps_area(note_area):
+		return {"tier": "PERFECT", "points": SCORE_PERFECT, "rank": 3}
+	if area_great and area_great.overlaps_area(note_area):
+		return {"tier": "GREAT", "points": SCORE_GREAT, "rank": 2}
+	if area_okay and area_okay.overlaps_area(note_area):
+		return {"tier": "OKAY", "points": SCORE_OKAY, "rank": 1}
+	return {"tier": "", "points": 0, "rank": 0}
+
+func _find_best_note_in_lane() -> Node3D:
+	var best_note: Node3D = null
+	var best_rank := 0
+
+	var areas_to_check: Array[Area3D] = []
+	for a in [area_perfect, area_great, area_okay]:
+		if a != null:
+			areas_to_check.append(a)
+
+	for picker_area in areas_to_check:
+		for area in picker_area.get_overlapping_areas():
+			var note = area.get_parent()
+			if area.is_in_group("notes") or (note and note.is_in_group("notes")):
+				if note and not note.collected and not note.missed and note.line == line:
+					var info := get_judgement_for_note_area(area)
+					if info["rank"] > best_rank:
+						best_rank = info["rank"]
+						best_note = note
+	return best_note
 
 func _process(_delta):
 	if paused:
